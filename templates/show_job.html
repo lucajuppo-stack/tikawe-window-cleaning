@@ -63,15 +63,25 @@
   {% endif %}
 
   {% if session.user_id %}
+    {% set visit_values = visit_values | default({}, true) %}
+    {% set visit_errors = visit_errors | default({}, true) %}
     <form class="stacked-form" action="/job/{{ job.id }}/visit" method="post">
       <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
       <label for="visit_date">Käynnin päivämäärä</label>
-      <input type="date" id="visit_date" name="visit_date"
-             value="{{ today }}" required>
+      <input type="date" id="visit_date" name="visit_date" required
+             {% if visit_errors.visit_date %}class="invalid"{% endif %}
+             value="{{ visit_values.visit_date | default(today, true) }}">
+      {% if visit_errors.visit_date %}
+        <p class="field-error">{{ visit_errors.visit_date }}</p>
+      {% endif %}
       <label for="notes">Muistiinpano</label>
       <textarea id="notes" name="notes" rows="3" maxlength="2000"
+                {% if visit_errors.notes %}class="invalid"{% endif %}
                 placeholder="Esim. Pesu sovittu asukkaan kanssa klo 9."
-                required></textarea>
+                required>{{ visit_values.notes | default("", true) }}</textarea>
+      {% if visit_errors.notes %}
+        <p class="field-error">{{ visit_errors.notes }}</p>
+      {% endif %}
       <button type="submit">Kirjaa käynti</button>
     </form>
   {% else %}

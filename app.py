@@ -138,6 +138,43 @@ def read_class_ids(errors):
     return chosen
 
 
+def read_visit_form():
+    """Return the submitted visit values and a message for every bad field."""
+    values = {
+        "visit_date": request.form.get("visit_date", "").strip(),
+        "notes": request.form.get("notes", "").strip(),
+    }
+    errors = {}
+
+    if not DATE_PATTERN.match(values["visit_date"]):
+        errors["visit_date"] = "Anna päivämäärä muodossa vvvv-kk-pp."
+    else:
+        try:
+            datetime.date.fromisoformat(values["visit_date"])
+        except ValueError:
+            errors["visit_date"] = "Päivämäärä ei ole kelvollinen."
+    if not 3 <= len(values["notes"]) <= MAX_NOTES:
+        errors["notes"] = (f"Muistiinpanon tulee olla 3–{MAX_NOTES} "
+                           "merkkiä pitkä.")
+    return values, errors
+
+
+def render_job_page(job, status=200, **extra):
+    """Render a job page, keeping any submitted visit form values in place."""
+    context = {
+        "job": job,
+        "classes": jobs.get_job_classes(job["id"]),
+        "visits": visits.get_visits(job["id"]),
+        "is_owner": session.get("user_id") == job["user_id"],
+        "today": datetime.date.today().isoformat(),
+        "visit_values": {"visit_date": datetime.date.today().isoformat(),
+                         "notes": ""},
+        "visit_errors": {},
+    }
+    context.update(extra)
+    return render_template("show_job.html", **context), status
+
+
 def read_job_form():
     """Return the submitted job values and a message for every bad field."""
     values = {
@@ -192,12 +229,7 @@ def show_job(job_id):
     job = jobs.get_job(job_id)
     if not job:
         abort(404)
-    job_classes = jobs.get_job_classes(job_id)
-    job_visits = visits.get_visits(job_id)
-    is_owner = session.get("user_id") == job["user_id"]
-    return render_template("show_job.html", job=job, classes=job_classes,
-                           visits=job_visits, is_owner=is_owner,
-                           today=datetime.date.today().isoformat())
+    return render_job_page(job)
 
 
 @app.route("/find")
@@ -379,23 +411,13 @@ def add_visit(job_id):
     if not job:
         abort(404)
 
-    visit_date = request.form.get("visit_date", "").strip()
-    notes = request.form.get("notes", "").strip()
-    error = None
-    if not DATE_PATTERN.match(visit_date):
-        error = "Anna päivämäärä muodossa vvvv-kk-pp."
-    else:
-        try:
-            datetime.date.fromisoformat(visit_date)
-        except ValueError:
-            error = "Päivämäärä ei ole kelvollinen."
-    if not error and not 3 <= len(notes) <= MAX_NOTES:
-        error = "Muistiinpanon tulee olla 3–2000 merkkiä pitkä."
-    if error:
-        flash(error)
-        return redirect("/job/" + str(job_id))
+    visit_values, visit_errors = read_visit_form()
+    if visit_errors:
+        return render_job_page(job, status=200, visit_values=visit_values,
+                               visit_errors=visit_errors)
 
-    visits.add_visit(job_id, session["user_id"], visit_date, notes)
+    visits.add_visit(job_id, session["user_id"], visit_values["visit_date"],
+                     visit_values["notes"])
     flash("Käynti kirjattu.")
     return redirect("/job/" + str(job_id))
 
