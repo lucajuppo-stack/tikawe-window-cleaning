@@ -90,7 +90,8 @@ Kohteet, käynnit ja tunnukset luodaan sovelluksessa.
    Jos jokin kenttä on virheellinen, virheilmoitus näkyy kyseisen kentän alla
    ja lomakkeen tiedot säilyvät.
 3. Kokeile etusivun listaa, hakua (*Etsi*), kohteen muokkaamista ja
-   poistamista sekä käynnin kirjaamista.
+   poistamista sekä käynnin kirjaamista. Myös käynnin lomake säilyttää
+   syötetyt tiedot, jos päivämäärä tai muistiinpano on virheellinen.
 4. Luo toinen tunnus ja kirjaa käynti ensimmäisen käyttäjän kohteeseen.
 5. Katso profiilisivu (*Oma profiili*) ja sen tilastot.
 
