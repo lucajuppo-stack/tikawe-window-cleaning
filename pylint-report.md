@@ -22,18 +22,18 @@ app.py:85:0: C0116: Missing function or method docstring (missing-function-docst
 app.py:90:0: C0116: Missing function or method docstring (missing-function-docstring)
 app.py:94:0: C0116: Missing function or method docstring (missing-function-docstring)
 app.py:101:0: C0116: Missing function or method docstring (missing-function-docstring)
-app.py:181:0: C0116: Missing function or method docstring (missing-function-docstring)
-app.py:191:0: C0116: Missing function or method docstring (missing-function-docstring)
-app.py:205:0: C0116: Missing function or method docstring (missing-function-docstring)
-app.py:226:0: C0116: Missing function or method docstring (missing-function-docstring)
-app.py:240:0: C0116: Missing function or method docstring (missing-function-docstring)
-app.py:268:0: C0116: Missing function or method docstring (missing-function-docstring)
-app.py:291:0: C0116: Missing function or method docstring (missing-function-docstring)
-app.py:301:0: C0116: Missing function or method docstring (missing-function-docstring)
-app.py:322:0: C0116: Missing function or method docstring (missing-function-docstring)
-app.py:355:0: C0116: Missing function or method docstring (missing-function-docstring)
-app.py:375:0: C0116: Missing function or method docstring (missing-function-docstring)
-app.py:404:0: C0116: Missing function or method docstring (missing-function-docstring)
+app.py:218:0: C0116: Missing function or method docstring (missing-function-docstring)
+app.py:228:0: C0116: Missing function or method docstring (missing-function-docstring)
+app.py:237:0: C0116: Missing function or method docstring (missing-function-docstring)
+app.py:258:0: C0116: Missing function or method docstring (missing-function-docstring)
+app.py:272:0: C0116: Missing function or method docstring (missing-function-docstring)
+app.py:300:0: C0116: Missing function or method docstring (missing-function-docstring)
+app.py:323:0: C0116: Missing function or method docstring (missing-function-docstring)
+app.py:333:0: C0116: Missing function or method docstring (missing-function-docstring)
+app.py:354:0: C0116: Missing function or method docstring (missing-function-docstring)
+app.py:387:0: C0116: Missing function or method docstring (missing-function-docstring)
+app.py:407:0: C0116: Missing function or method docstring (missing-function-docstring)
+app.py:426:0: C0116: Missing function or method docstring (missing-function-docstring)
 ************* Module config
 config.py:1:0: C0114: Missing module docstring (missing-module-docstring)
 config.py:7:0: C0116: Missing function or method docstring (missing-function-docstring)
@@ -84,7 +84,7 @@ seed.py:92:0: C0116: Missing function or method docstring (missing-function-docs
 seed.py:112:0: C0116: Missing function or method docstring (missing-function-docstring)
 
 ------------------------------------------------------------------
-Your code has been rated at 8.70/10 (previous run: 8.70/10, +0.00)
+Your code has been rated at 8.70/10 (previous run: 8.70/10, +0.01)
 ```
 
 ## Ilmoitukset ja miksi niitä ei ole korjattu
